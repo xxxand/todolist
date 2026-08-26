@@ -28,10 +28,22 @@ body {
 
 /* ===== 标题：左上角，在大方框外面 ===== */
 h1 {
-  font-size: 32px;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 1px;
   text-align: left;
   margin: 0;
-  color: #333;
+  color: #453c2d;  /* 深暖墨色，比纯黑柔和 */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+h1::before {
+  content: '';
+  width: 8px;
+  height: 30px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #e3c078, #b98a4a);  /* 暖金色渐变竖条 */
 }
 
 /* ===== 工具按钮：撤销 / 恢复 / 导入 / 导出 ===== */
@@ -135,18 +147,21 @@ h1 {
   flex: 1;  /* 占满标题下面的所有剩余高度 */
   min-height: 0;  /* 关键：允许收缩到 0，绝不超出 flex 分配的高度 */
   overflow-y: auto;  /* 只在内容真的超出时出现滚动条 */
-  background-color: #fcf7ec;  /* 米白底色 */
-  background-image: repeating-linear-gradient( /* 用背景画横线，铺满整个容器，不会产生滚动 */
-    to bottom,
-    transparent 0,
-    transparent 47px,
-    #e6ded0 47px,
-    #e6ded0 48px
-  );
+  background-color: #fcf7ec;  /* 米白底色（兜底） */
+  background-image: repeating-linear-gradient( /* 横线：最上层 */
+      to bottom,
+      transparent 0,
+      transparent 47px,
+      #ece2cc 47px,   /* 横线颜色调淡一点，没那么生硬 */
+      #ece2cc 48px
+    ),
+    linear-gradient(180deg, #fefdf9 0%, #faf4e6 100%); /* 底色：上亮下微暗，有立体感 */
   background-attachment: local;  /* 横线跟着内容一起滚动，永远和行对齐 */
-  border: 1px solid #e0d6bf;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #efe7d6;  /* 边框淡到几乎隐形，靠阴影撑轮廓 */
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(90, 75, 40, 0.05),   /* 贴身细阴影：收边 */
+    0 12px 32px -8px rgba(90, 75, 40, 0.18);  /* 大范围柔阴影：悬浮感 */
 }
 
 /* ===== 每一行：像备忘录的一条横线 ===== */
@@ -157,10 +172,11 @@ h1 {
   height: 48px;  /* 行高，和背景横线的 48px 周期对齐 */
   box-sizing: border-box;  /* 高度包含下边框，行高精确好算 */
   padding: 0 12px;
-  border-bottom: 1px solid #e6ded0;  /* 行底部的横线 */
+  border-bottom: 1px solid #ece2cc;  /* 行底部的横线，和背景线同色衔接 */
+  transition: background-color 0.15s ease;  /* 悬停时背景平滑过渡 */
 }
 .row:hover {
-  background: #f4efe2;
+  background: #faf4e6;
 }
 
 /* ===== 文字输入框：透明，点击直接写 ===== */
@@ -265,8 +281,8 @@ h1 {
 
 /* ===== 底部的预留空行：横线更淡一点 ===== */
 .row.empty-row {
-  border-bottom-color: #f0e9d9;
+  border-bottom-color: #f1ebdb;
 }
 .row.empty-row:hover {
-  background: #f4efe2;
+  background: #faf4e6;
 }
