@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办清单</title>
+  <!-- 引入外观文件 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 标题 + 工具按钮（撤销/恢复/导入/导出） -->
+    <div class="title-row">
+      <!-- 标题：左上角，在大方框外面 -->
+      <h1>待办清单</h1>
+      <div class="tools">
+        <button id="undoBtn">撤销</button>
+        <button id="redoBtn">恢复</button>
+        <button id="importBtn">导入</button>
+        <button id="exportBtn">导出</button>
+      </div>
+    </div>
+
+    <!-- 启动引导条：localStorage 没有数据时显示，可叉掉 -->
+    <div class="welcome" id="welcome">
+      <span>还没有任务，</span>
+      <button id="welcomeImportBtn">导入一个文件</button>
+      <span>或直接在下面的横线上开始写</span>
+      <button class="welcome-close" id="welcomeCloseBtn" title="关闭">×</button>
+    </div>
+
+    <!-- 任务列表：备忘录大方框，每一行由 JS 生成 -->
+    <div id="list"></div>
+  </div>
+
+  <!-- 导入冲突确认弹窗：列表有内容时，选择覆盖 / 追加 / 取消 -->
+  <div class="modal-mask" id="modalMask" style="display:none">
+    <div class="modal">
+      <p>列表里已有内容，要如何导入？</p>
+      <div class="modal-btns">
+        <button id="modalOverwrite">覆盖现有内容</button>
+        <button id="modalAppend">追加到下面</button>
+        <button id="modalCancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入逻辑文件（放 body 末尾，保证先有页面元素再执行） -->
+  <script src="script.js"></script>
+</body>
+</html>
