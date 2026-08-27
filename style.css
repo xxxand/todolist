@@ -57,6 +57,15 @@ h1::before {
   cursor: pointer;
   margin-left: 8px;
 }
+.tools button:focus-visible,
+.modal-btns button:focus-visible,
+.welcome button:focus-visible,
+.row .box:focus-visible,
+.row .del:focus-visible,
+.row .drag:focus-visible {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
 .tools button:hover {
   background: #f4efe2;
 }
@@ -112,7 +121,7 @@ h1::before {
   background: #fff;
   border: 1px dashed #d9cdaa;
   border-radius: 10px;
-  color: #8a7c5f;
+  color: #6f6248;
   font-size: 14px;
 }
 .welcome button {
@@ -135,7 +144,7 @@ h1::before {
   border: none;
   background: none;
   font-size: 22px;  /* 和清单行的叉子一样大 */
-  color: #b0a38a;
+  color: #756b59;
   padding: 0 4px;
 }
 .welcome .welcome-close:hover {
@@ -219,7 +228,7 @@ h1::before {
   border: none;
   background: none;
   font-size: 22px;
-  color: #999;
+  color: #6b6256;
   cursor: pointer;
   padding: 0 6px;
   flex-shrink: 0;
@@ -234,7 +243,7 @@ h1::before {
   background: none;
   font-size: 14px;
   letter-spacing: 2px;
-  color: #999;
+  color: #6b6256;
   cursor: grab;
   padding: 0 6px;
   flex-shrink: 0;
@@ -252,11 +261,14 @@ h1::before {
 .row.drop-before {
   box-shadow: inset 0 2px 0 #4a90d9;
 }
+.row.drop-after {
+  box-shadow: inset 0 -2px 0 #4a90d9;
+}
 
 /* ===== 打钩后：文字划掉变灰 ===== */
 .row.done .text-input {
   text-decoration: line-through;
-  color: #999;
+  color: #666;
 }
 
 /* ===== 一级任务：16px / 500 ===== */
@@ -285,4 +297,48 @@ h1::before {
 }
 .row.empty-row:hover {
   background: #faf4e6;
+}
+
+@media (hover: none) {
+  .row .box,
+  .row .del,
+  .row .drag {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+  .title-row {
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .tools button {
+    margin-left: 0;
+  }
+  .welcome {
+    height: auto;
+    min-height: 48px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 8px 36px 8px 14px;
+  }
+  .modal {
+    width: min(320px, calc(100vw - 48px));
+    box-sizing: border-box;
+  }
+  .modal-btns {
+    flex-wrap: wrap;
+  }
 }

@@ -1,0 +1,13 @@
+{
+  "name": "todolist",
+  "private": true,
+  "scripts": {
+    "test": "node --test task-data.test.js",
+    "test:browser": "playwright test",
+    "test:all": "npm run test && npm run test:browser",
+    "test:install-browser": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
+  }
+}
